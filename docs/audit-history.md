@@ -210,3 +210,4 @@ Distribution caught up at 2026-11-18
 - Newly broken: none
 - Newly fixed: none
 - Notes: Audit skipped — livvvv.com returns 403 via proxy egress (twenty-sixth consecutive week); playwright npm package installed; no blog/services/work/about files touched this week (docs audit-history distribution note only); IndexNow ping skipped (no qualifying URLs + api.indexnow.org blocked by egress policy, twenty-fifth consecutive week); latest Vercel deploy #7890433472 state: success
+Distribution caught up at 2026-11-25
