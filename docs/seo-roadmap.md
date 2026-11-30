@@ -101,7 +101,7 @@ to /diagnostico-de-automatizacion as its CTA.
 
 - [x] **Mejores agencias de automatización con IA en Argentina (2026)** `mejores-agencias-automatizacion-ia-argentina` (shipped 2026-08-17)
 - [x] **n8n vs Make vs desarrollo a medida** `n8n-vs-make-vs-desarrollo-a-medida` (shipped 2026-08-17)
-- [~] **ChatGPT vs un agente de IA a medida: qué le sirve a tu empresa** `chatgpt-vs-agente-de-ia-a-medida`
+- [x] **ChatGPT vs un agente de IA a medida: qué le sirve a tu empresa** `chatgpt-vs-agente-de-ia-a-medida`
 - [ ] **Bot de WhatsApp para tu negocio: opciones y costos reales (2026)** `bot-de-whatsapp-costos-argentina`
 - [ ] **CRM a medida vs HubSpot vs Salesforce para pymes** `crm-a-medida-vs-hubspot-vs-salesforce`
 - [ ] **Shopify vs Tienda Nube vs tienda a medida** `shopify-vs-tiendanube-vs-tienda-a-medida`
