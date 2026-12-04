@@ -58,13 +58,13 @@ export function CookieBanner() {
                         Cookies
                     </p>
                     <p className="text-[11px] sm:text-xs text-white/75 leading-snug sm:mb-2.5">
-                        We use cookies to measure traffic and improve the site.
+                        Usamos cookies para medir tráfico y mejorar el sitio.
                     </p>
                 </div>
 
                 <button
                     onClick={() => setShowDetails(v => !v)}
-                    aria-label={showDetails ? 'Hide details' : 'Show details'}
+                    aria-label={showDetails ? 'Ocultar detalles' : 'Ver detalles'}
                     className="sm:hidden text-white/35 hover:text-white/70 transition-colors text-base leading-none px-1 shrink-0"
                 >
                     {showDetails ? '−' : '+'}
@@ -73,9 +73,9 @@ export function CookieBanner() {
 
             {showDetails && (
                 <ul className="text-[10px] text-white/55 mt-2 mb-2.5 space-y-1 border-l border-white/10 pl-2">
-                    <li><span className="text-white/90">Essential</span> — always on.</li>
-                    <li><span className="text-white/90">Analytics</span> — Google Analytics and Microsoft Clarity.</li>
-                    <li><span className="text-white/90">Marketing</span> — Google Ads, Meta and TikTok.</li>
+                    <li><span className="text-white/90">Esenciales</span> — siempre activas.</li>
+                    <li><span className="text-white/90">Analítica</span> — Google Analytics y Microsoft Clarity.</li>
+                    <li><span className="text-white/90">Marketing</span> — Google Ads, Meta y TikTok.</li>
                 </ul>
             )}
 
@@ -84,17 +84,17 @@ export function CookieBanner() {
                     onClick={() => { acceptAll(); setVisible(false) }}
                     className="flex-1 py-1.5 px-3 bg-white text-black rounded-full text-[10px] uppercase tracking-wider font-medium hover:bg-[#C4A35A] transition-colors"
                 >
-                    Accept
+                    Aceptar
                 </button>
                 <button
                     onClick={() => { rejectAll(); setVisible(false) }}
                     className="py-1.5 px-3 text-[10px] uppercase tracking-wider text-white/55 hover:text-white transition-colors border border-white/10 rounded-full"
                 >
-                    Reject
+                    Rechazar
                 </button>
                 <button
                     onClick={() => setShowDetails(v => !v)}
-                    aria-label={showDetails ? 'Hide details' : 'Show details'}
+                    aria-label={showDetails ? 'Ocultar detalles' : 'Ver detalles'}
                     className="hidden sm:inline text-white/35 hover:text-white/70 transition-colors text-base leading-none px-1"
                 >
                     {showDetails ? '−' : '+'}

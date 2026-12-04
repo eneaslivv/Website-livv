@@ -2,18 +2,18 @@ import type { Metadata } from "next"
 import { SITE_URL } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
-  title: "Work | LIVV",
+  title: "Selected Work · LIVV Creative Studio Portfolio",
   description:
-    "Websites, digital products and brands designed and built by LIVV — Webflow, Framer, Next.js, React Native, and Shopify projects shipped for founders and agencies in the US, UK, and Latin America.",
+    "Selected portfolio from LIVV Creative Studio — Webflow, Framer, Next.js, React Native, and Shopify projects shipped for founders and agencies in the US, UK, and Latin America.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
-    title: "Work | LIVV",
+    title: "Selected Work · LIVV Creative Studio",
     description:
-      "Portfolio of digital products and marketing surfaces designed and built by LIVV, a creative engineering studio in Buenos Aires.",
+      "Portfolio of digital products and marketing surfaces shipped by LIVV Creative Studio for founders and agencies.",
     url: `${SITE_URL}/work`,
-    siteName: "LIVV",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
+    siteName: "LIVV Creative Studio",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
   },
 }
 
@@ -21,9 +21,9 @@ const collectionJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": `${SITE_URL}/work#collection`,
-  name: "Work | LIVV",
+  name: "Selected Work · LIVV Creative Studio Portfolio",
   description:
-    "Portfolio of digital products, websites, and brand systems designed and built by LIVV.",
+    "Portfolio of digital products, websites, and brand systems shipped by LIVV Creative Studio.",
   url: `${SITE_URL}/work`,
   publisher: { "@id": `${SITE_URL}#organization` },
   inLanguage: ["en", "es"],

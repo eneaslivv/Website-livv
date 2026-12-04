@@ -24,28 +24,6 @@
 .results { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 11px; color: #79736a; }
 .results button { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 999px; color: #3a3631; }
 .results button:hover { background: #1a1a1a0d; }
-.resultsActions { display: flex; align-items: center; gap: 8px; }
-.view { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #f1eee8; box-shadow: inset 0 0 0 1px #e9e5de; }
-.results .view button { min-height: 32px; padding: 0 12px; font-size: 12px; color: #7a7368; transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
-.results .view button:hover { background: transparent; color: #1a1a1a; }
-.results .view button[aria-pressed="true"] { background: #fff; color: #1a1a1a; box-shadow: 0 1px 2px #1a1a1a14, 0 2px 8px -2px #1a1a1a1f; }
-/* List view: one row per project; the client's name is the link and its ::after covers the row. */
-.table { width: 100%; border-collapse: collapse; }
-.table thead th { padding: 0 16px 12px 0; text-align: left; font-size: 10px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: #79736a; border-bottom: 1px solid #e6e2db; }
-.table thead th:first-child, .row th { padding-left: 12px; }
-.table thead th:last-child, .row td:last-child { padding-right: 12px; }
-.row { position: relative; border-bottom: 1px solid #e6e2db; transition: background-color 150ms ease; }
-.row:hover { background: #f7f5f0; }
-.row th, .row td { padding: 18px 16px 18px 0; text-align: left; vertical-align: baseline; font-size: 14px; font-weight: 400; line-height: 1.4; color: #5f584f; }
-.row th { font-size: 17px; font-weight: 450; letter-spacing: -.02em; color: #1a1a1a; }
-.rowLink { color: inherit; }
-.rowLink::after { content: ""; position: absolute; inset: 0; }
-.rowLink:focus-visible { outline: none; }
-.rowLink:focus-visible::after { outline: 2px solid #1a1a1a; outline-offset: -2px; border-radius: 4px; }
-.rowDraft { margin-left: 10px; border-radius: 4px; background: #f4ddae; color: #614711; padding: 3px 6px; font-size: 10px; vertical-align: 2px; }
-.table .year { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.year svg { display: inline-block; margin-left: 10px; vertical-align: -2px; color: #8b8175; transition: transform 180ms; }
-.row:hover .year svg { transform: translate(2px, -2px); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 26px; list-style: none; padding: 0; margin: 0; }
 .card { display: block; height: 100%; }
 /* Covers fill the card at 3:2, the same ratio as the home and the landings, so
@@ -87,12 +65,8 @@
     .search { flex: none; }
     .search input { align-self: stretch; font-size: 16px; }
     .description { font-size: 13px; -webkit-line-clamp: 3; }
-    .table .colIndustry { display: none; }
-    .row th { font-size: 15px; }
-    .row th, .row td { padding-top: 14px; padding-bottom: 14px; font-size: 13px; }
-    .results { flex-wrap: wrap; padding: 8px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .image, .cardTitle svg, .scope button, .select select, .search, .row, .year svg, .results .view button { transition: none; }
-    .card:hover .image, .card:hover .cardTitle svg, .row:hover .year svg { transform: none; }
+    .image, .cardTitle svg, .scope button, .select select, .search { transition: none; }
+    .card:hover .image, .card:hover .cardTitle svg { transform: none; }
 }

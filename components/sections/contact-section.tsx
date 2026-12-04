@@ -106,10 +106,13 @@ export function ContactSection() {
 
       {/* --- Footer Bottom --- */}
       <div className="relative z-20 flex flex-col md:flex-row justify-between items-center pt-8 pb-24 md:pb-32 border-t border-dashed border-white/20 px-0 md:px-12">
-        {/* There is no privacy or terms page yet: no links until there is one. */}
         <p className="text-[10px] uppercase tracking-widest text-white/40 mb-4 md:mb-0">
-          © 2026 LIVV. All rights reserved.
+          © 2026 Livv Design. All rights reserved.
         </p>
+        <div className="flex gap-8">
+          <a href="#" className="text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" className="text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors">Terms of Service</a>
+        </div>
       </div>
     </div>
   )

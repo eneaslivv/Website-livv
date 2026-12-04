@@ -69,7 +69,7 @@ export default async function BlogPostPage({
     },
     publisher: {
       "@type": "Organization",
-      name: "LIVV",
+      name: "LIVV Creative Studio",
       url: "https://livvvv.com",
     },
     datePublished: post.createdAt,
@@ -98,7 +98,7 @@ export default async function BlogPostPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://livvvv.com" },
-      { "@type": "ListItem", position: 2, name: "Journal", item: "https://livvvv.com/blog" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://livvvv.com/blog" },
       { "@type": "ListItem", position: 3, name: post.category.name, item: `https://livvvv.com/blog/category/${post.category.slug}` },
       { "@type": "ListItem", position: 4, name: post.title },
     ],

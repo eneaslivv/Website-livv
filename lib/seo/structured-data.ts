@@ -9,17 +9,20 @@
 
 export const SITE_URL = "https://livvvv.com" as const
 
-// The public name is "LIVV" (2026 brand strategy: one name, one line). The
-// older long form "LIVV Creative Studio" stays as legalName and leads the
-// alternateName list, and every other historical form ("Livv Studio", "Livv",
-// "Livv.systems", "Livvvv") is kept too, so the citation signals built up on
-// those names roll forward to this entity instead of splitting into two.
+// Canonical brand name is "LIVV Creative Studio" per the LIVV editorial brief
+// (section 5.2 — entity consistency). The short form "LIVV" is allowed
+// interchangeably. Every other historical form ("Livv Studio", "Livv",
+// "Livv.systems", "Livvvv") is preserved as alternateName so LLM citation
+// signals built up on those names roll forward to the canonical entity
+// instead of fragmenting across two records.
 export const STUDIO = {
   legalName: "LIVV Creative Studio",
   brandName: "LIVV",
-  alternateNames: ["LIVV Creative Studio", "Livv Studio", "Livv", "Livv.systems", "Livvvv"],
-  tagline: "We build what we design.",
-  taglineEs: "Construimos lo que diseñamos.",
+  alternateNames: ["LIVV", "Livv Studio", "Livv", "Livv.systems", "Livvvv"],
+  tagline:
+    "Creative engineering studio building digital products for founders and agencies.",
+  taglineEs:
+    "Estudio de ingeniería creativa que construye productos digitales para founders y agencias.",
   email: "hola@livv.systems",
   // Same number the verified Google Business Profile displays publicly
   // (011 15-3799-1815 in AR mobile format). Identical NAP across the site
@@ -197,7 +200,7 @@ export function buildOrganizationGraph() {
       {
         "@type": ["Organization", "ProfessionalService"],
         "@id": orgId,
-        name: STUDIO.brandName,
+        name: STUDIO.legalName,
         legalName: STUDIO.legalName,
         alternateName: [...STUDIO.alternateNames],
         url: STUDIO.url,
@@ -209,7 +212,7 @@ export function buildOrganizationGraph() {
         },
         image: STUDIO.ogImage,
         description:
-          "LIVV is a creative engineering studio in Buenos Aires, Argentina. It designs and builds websites, digital products, prototypes and custom software, including AI integrations, for companies that make ambitious things. The same senior team takes a project from the first sketch to production, and also builds in Webflow and Framer. Tech stack: Next.js, React Native, Flutter, Shopify, Supabase, Anthropic API, OpenAI. Works both directly and as a white-label partner for agencies, with clients across the US, UK, Latin America, and Europe.",
+          "LIVV Creative Studio is a creative engineering studio that builds custom software, AI integrations, and digital products for founders and agencies. The studio ships custom business applications, AI agents, and AI-integrated software, plus marketing surfaces in Webflow and Framer. Tech stack: Next.js, React Native, Flutter, Shopify, Supabase, Anthropic API, OpenAI. Works both directly and as a white-label partner. Based in Buenos Aires, Argentina, with clients across the US, UK, Latin America, and Europe.",
         slogan: STUDIO.tagline,
         foundingDate: STUDIO.foundingDate,
         foundingLocation: {
@@ -245,7 +248,7 @@ export function buildOrganizationGraph() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "LIVV services",
+          name: "LIVV Creative Studio Services",
           itemListElement: PRIMARY_SERVICES.map((service, index) => ({
             "@type": "Offer",
             position: index + 1,
@@ -264,7 +267,7 @@ export function buildOrganizationGraph() {
       {
         "@type": ["Place", "LocalBusiness"],
         "@id": placeId,
-        name: STUDIO.brandName,
+        name: STUDIO.legalName,
         url: STUDIO.url,
         image: STUDIO.ogImage,
         telephone: STUDIO.phone,
@@ -296,10 +299,10 @@ export function buildOrganizationGraph() {
         "@type": "WebSite",
         "@id": websiteId,
         url: STUDIO.url,
-        name: STUDIO.brandName,
+        name: STUDIO.legalName,
         // Google's site-name feature reads WebSite name/alternateName; the
         // SERP currently labels results "livvvv.com" instead of the brand.
-        alternateName: ["LIVV Creative Studio", "Livv Studio"],
+        alternateName: ["LIVV", "Livv Studio"],
         publisher: { "@id": orgId },
         inLanguage: ["en", "es"],
         potentialAction: {
@@ -347,7 +350,7 @@ export function buildServiceJsonLd({
       "@type": "BusinessAudience",
       audienceType: "Startups, agencies and product teams",
     },
-    brand: { "@type": "Brand", name: STUDIO.brandName },
+    brand: { "@type": "Brand", name: STUDIO.legalName },
   }
 }
 

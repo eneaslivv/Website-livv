@@ -12,33 +12,33 @@ const serviceMeta: Record<
   { title: string; description: string; alternateName?: string }
 > = {
   "custom-software-development": {
-    title: "Custom Software Development | LIVV — Buenos Aires, Argentina",
+    title: "Custom Software Development | LIVV Creative Studio — Buenos Aires, Argentina",
     description:
-      "Custom business applications, internal tools and SaaS MVPs designed and built end-to-end by one senior team. LIVV ships production software for clients across LATAM, the US and the UK.",
+      "Custom business applications, internal tools and SaaS MVPs designed and built end-to-end by one senior team. LIVV Creative Studio ships production software for clients across LATAM, the US and the UK.",
     alternateName: "Desarrollo de Software a Medida",
   },
   "ai-integration": {
-    title: "AI Integration Services | LIVV — Argentina",
+    title: "AI Integration Services | LIVV Creative Studio — Argentina",
     description:
-      "AI built around a specific operational job, not a generic chat window. Custom AI agents, RAG systems and Claude or OpenAI integrations shipped into production by LIVV.",
+      "AI built around a specific operational job, not a generic chat window. Custom AI agents, RAG systems and Claude or OpenAI integrations shipped into production by LIVV Creative Studio.",
     alternateName: "Integración de IA",
   },
   "creative-engineering": {
-    title: "Creative Engineering | LIVV — Buenos Aires, Argentina",
+    title: "Creative Engineering | LIVV Creative Studio — Buenos Aires, Argentina",
     description:
-      "Design and development at the intersection of strategy and technical precision. LIVV builds scalable, maintainable digital products aligned with real business goals — from Buenos Aires for clients across LATAM and the US.",
+      "Design and development at the intersection of strategy and technical precision. LIVV Creative Studio builds scalable, maintainable digital products aligned with real business goals — from Buenos Aires for clients across LATAM and the US.",
     alternateName: "Ingeniería Creativa",
   },
   "product-strategy-ui": {
-    title: "Product Strategy & UI Design | LIVV — Argentina",
+    title: "Product Strategy & UI Design | LIVV Creative Studio — Argentina",
     description:
       "Bilingual product strategy and UI design that bring clarity to complexity. LIVV defines what to build, why it matters, and how users interact with it.",
     alternateName: "Estrategia de Producto y Diseño UI",
   },
   "motion-narrative": {
-    title: "Motion & Narrative | LIVV — Buenos Aires",
+    title: "Motion & Narrative | LIVV Creative Studio — Buenos Aires",
     description:
-      "Motion and storytelling that make ideas easy to understand. Product explainers, interface animations, and brand narratives by LIVV.",
+      "Motion and storytelling that make ideas easy to understand. Product explainers, interface animations, and brand narratives by LIVV Creative Studio.",
     alternateName: "Motion y Narrativa",
   },
   "nearshore-development": {
@@ -62,9 +62,9 @@ export async function generateMetadata({
     // parent canonical, and keep it out of the index since there is no
     // real content behind it.
     return {
-      title: "Service | LIVV",
+      title: "Service | LIVV Creative Studio",
       description:
-        "Professional design and development services by LIVV.",
+        "Professional design and development services by LIVV Creative Studio.",
       alternates: { canonical: `/services/${slug}` },
       robots: { index: false, follow: true },
     }
@@ -87,7 +87,7 @@ export async function generateMetadata({
       url: `https://livvvv.com/services/${slug}`,
       locale: "en_US",
       alternateLocale: ["es_AR"],
-        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
+        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
   },
   }
 }

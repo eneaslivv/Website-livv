@@ -5,16 +5,16 @@ import { FooterSection } from "@/components/sections/footer-section"
 import { SITE_URL } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
-  title: "Software | LIVV",
+  title: "Products | LIVV Creative Studio",
   description:
-    "Software LIVV built and runs: Payper for hospitality, PRTool for creator partnerships, LegalFlow, and CMS LIVV for website content management.",
+    "Explore LIVV software products: Payper for hospitality, PRTool for creator partnerships, LegalFlow, and CMS LIVV for website content management.",
   alternates: { canonical: "/products" },
   openGraph: {
-    title: "Software | LIVV",
+    title: "Products | LIVV Creative Studio",
     description:
       "White-label software LIVV built and runs in production, available to license or deploy under your own brand.",
     url: `${SITE_URL}/products`,
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
   },
 }
 

@@ -1,5 +1,7 @@
 import Link from "next/link"
+import { Playfair_Display } from "next/font/google"
 
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
 
 interface Props {
     heading: string
@@ -21,7 +23,7 @@ export function BannerSection({ heading, subtext, background_color, cta_label, c
         >
             <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20" />
             <div className="relative z-10 h-full px-8 md:px-14 flex flex-col items-center justify-center text-center gap-8">
-                <h2 className={`text-3xl md:text-5xl tracking-tight leading-tight text-[#FAF8F3] max-w-2xl font-light`}>
+                <h2 className={`text-3xl md:text-5xl tracking-tight leading-tight text-[#FAF8F3] max-w-2xl ${playfair.className}`}>
                     {heading}
                     {subtext && <span className="text-[#FAF8F3]/40"> {subtext}</span>}
                 </h2>

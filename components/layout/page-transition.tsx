@@ -38,13 +38,13 @@ const timing = () =>
 
 /** Where each section sits in the navbar, for the label on the curtain. */
 const SECTIONS: Record<string, { n?: string; text: string }> = {
-  "": { text: "Home" },
-  work: { n: "01", text: "Work" },
-  projects: { n: "01", text: "Work" },
-  services: { n: "02", text: "Services" },
-  products: { n: "03", text: "Software" },
-  blog: { n: "04", text: "Journal" },
-  about: { n: "05", text: "About" },
+  "": { n: "01", text: "Home" },
+  about: { n: "02", text: "About" },
+  work: { n: "03", text: "Work" },
+  projects: { n: "03", text: "Work" },
+  services: { n: "04", text: "Services" },
+  products: { n: "05", text: "Products" },
+  blog: { n: "06", text: "Blog" },
   contact: { text: "Contact" },
 }
 

@@ -6,7 +6,9 @@ import { DesignSystemSection } from "./DesignSystemSection"
 import { SiteMapSection } from "./SiteMapSection"
 import { BannerSection } from "./BannerSection"
 import { RichText } from "./RichText"
+import { Playfair_Display } from "next/font/google"
 
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
 
 export function BlockRenderer({ block, poster }: { block: ContentBlock; poster?: string }) {
     switch (block.type) {
@@ -71,7 +73,7 @@ export function BlockRenderer({ block, poster }: { block: ContentBlock; poster?:
 
         case 'heading':
             return (
-                <h2 className={`text-3xl md:text-4xl text-[#2A1818] tracking-tight mb-8 leading-tight font-light`}>
+                <h2 className={`text-3xl md:text-4xl text-[#2A1818] tracking-tight mb-8 leading-tight ${playfair.className}`}>
                     {block.content}
                 </h2>
             )

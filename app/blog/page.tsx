@@ -20,11 +20,12 @@ export default function BlogPage() {
         {/* Hero */}
         <div className="max-w-6xl mx-auto px-6 mb-16">
           <div className="max-w-3xl">
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#5A3E3E] mb-4 block">
-              Journal
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#C4A35A] mb-4 block">
+              Blog
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight mb-6">
-              Notes on design, engineering and the things we make
+              Insights on building{" "}
+              <span className="text-[#C4A35A]">better</span> digital products
             </h1>
             <p className="text-base md:text-lg text-[#5A3E3E]/75 md:text-[#5A3E3E]/60 leading-relaxed max-w-xl">
               Expert guides on Webflow, Framer, SEO, creative engineering, and

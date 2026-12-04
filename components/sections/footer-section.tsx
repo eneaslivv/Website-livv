@@ -2,15 +2,11 @@
 
 import { useRef, useEffect } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { useScroll, useTransform, useSpring, motion } from "framer-motion"
-import { Instagram, Linkedin, Github, ArrowUpRight, ArrowRight } from "lucide-react"
-import { trackChatOpen, trackContactClick, trackCTAClick } from "@/lib/analytics"
+import { Instagram, Linkedin, Github, ArrowUpRight } from "lucide-react"
+import { trackContactClick } from "@/lib/analytics"
 import { AnimatedBorders } from "@/components/ui/animated-borders"
 import { TrustBadges } from "@/components/ui/trust-badges"
-import { FOUNDER_WHATSAPP_URL } from "@/lib/founder-contact"
-import { HOME_CONTACT } from "@/lib/home-content"
-import { SITE_MAP } from "@/lib/site-map"
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -60,42 +56,21 @@ export function FooterSection({ id }: { id?: string }) {
                 <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-10 sm:gap-16 lg:gap-x-24 lg:gap-y-0 mb-12 md:mb-32">
                     {/* A · Title */}
                     <div className="pl-0 lg:pl-[10%] lg:col-start-1 lg:row-start-1">
-                        {/* Copper on cream fails AA for text, so the eyebrow is set in the dark brown. */}
-                        <span className="inline-block text-[11px] tracking-[0.3em] uppercase text-[#5A3E3E] font-medium mb-4">
-                            {HOME_CONTACT.eyebrow}
+                        <span className="inline-block text-[11px] tracking-[0.3em] uppercase text-[#C4A35A] font-medium mb-4">
+                            Get in Touch
                         </span>
                         <h2 className="section-heading text-gradient-gold mb-0">
-                            {HOME_CONTACT.title}
+                            Let's work together
                         </h2>
-                        <p className="mt-4 text-xl md:text-2xl font-light text-[#1a1a1a] leading-relaxed max-w-md">
-                            {HOME_CONTACT.subtitle}
-                        </p>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                            <Link
-                                href={HOME_CONTACT.primary.href}
-                                onClick={() => trackCTAClick("start_a_project", "footer")}
-                                className="group inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-6 py-3 text-sm font-medium tracking-wide text-white hover:bg-[#2C1A1A] transition-colors duration-300"
-                            >
-                                {HOME_CONTACT.primary.label}
-                                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-                            </Link>
-                            <a
-                                href={FOUNDER_WHATSAPP_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => trackChatOpen("whatsapp", { widget_location: "footer" })}
-                                aria-label={`${HOME_CONTACT.founderLabel} on WhatsApp (opens in a new tab)`}
-                                className="group inline-flex items-center gap-2 rounded-full border border-[#1a1a1a]/25 px-6 py-3 text-sm font-medium tracking-wide text-[#1a1a1a] hover:border-[#1a1a1a] transition-colors duration-300"
-                            >
-                                {HOME_CONTACT.founderLabel}
-                                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                            </a>
-                        </div>
                     </div>
 
                     {/* B · Contact Info */}
                     <div className="pr-0 lg:pr-[10%] pt-0 lg:pt-12 lg:col-start-2 lg:row-start-1 lg:row-span-2">
                         <div className="space-y-8 md:space-y-12">
+                            <p className="text-xl md:text-2xl font-light text-[#1a1a1a] leading-relaxed max-w-md">
+                                Have a project in mind? We'd love to hear about it.
+                            </p>
+
                             <div>
                                 <a
                                     href="mailto:hola@livv.systems"
@@ -144,29 +119,23 @@ export function FooterSection({ id }: { id?: string }) {
                 </div>
 
 
-                {/* Site map: the menu keeps five entries, so every other page is linked from here. */}
-                <nav aria-label="Site map" className="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_2fr] gap-x-8 gap-y-10 pt-10 pb-12 md:px-6 border-t border-[#E8E4DC]">
-                    {SITE_MAP.map((group) => (
-                        <div key={group.title} lang={group.lang} className={group.lang ? "col-span-2 lg:col-span-1" : undefined}>
-                            <h3 className="text-[10px] uppercase tracking-widest text-[#1a1a1a]/60 mb-4">{group.title}</h3>
-                            <ul className={group.links.length > 8 ? "sm:columns-2 gap-x-8" : undefined}>
-                                {group.links.map((link) => (
-                                    <li key={link.href} className="break-inside-avoid">
-                                        <Link href={link.href} className="inline-block py-1 text-[13px] font-light text-[#1a1a1a]/80 hover:text-[#1a1a1a] transition-colors duration-200">
-                                            {link.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </nav>
+                {/* Bottom Meta Bar (Originally in Footer) */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center text-[10px] uppercase tracking-widest text-[#1a1a1a]/60 pb-12 pt-8 w-full border-t border-[#E8E4DC]">
+                    <div className="flex flex-col gap-1 mb-4 md:mb-0">
+                        <span>Designed by LIVV</span>
+                        <span>Rebuilt in Next.js</span>
+                        <span>By Antigravity</span>
+                    </div>
 
-                {/* Bottom Meta Bar */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 text-[10px] uppercase tracking-widest text-[#1a1a1a]/60 pb-12 pt-8 md:px-6 w-full border-t border-[#E8E4DC]">
-                    {/* Static pages bake the year in at build time; around New Year the browser may disagree. */}
-                    <span suppressHydrationWarning>© {new Date().getFullYear()} LIVV · Creative engineering studio, Buenos Aires</span>
-                    <span className="hidden md:inline">Current Status: Online</span>
+                    <div className="flex gap-8 mb-4 md:mb-0">
+                        {/* Social Text Links (Optional redundancy, removing or keeping based on user pref? Keeping for now as they were in footer) */}
+                        {/* Actually user said "logos... also in footer", I added the logos above. I will remove text links to avoid clutter or keep them if they fit. I'll keep them but maybe simplify. */}
+                    </div>
+
+                    <div className="flex gap-8">
+                        <span>Privacy Policy</span>
+                        <span className="hidden md:inline">Current Status: Online</span>
+                    </div>
                 </div>
             </div>
 

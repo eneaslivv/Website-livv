@@ -1,5 +1,7 @@
+import { Playfair_Display } from "next/font/google"
 import { PortfolioItem } from "@/types/livv-os"
 
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
 
 export function ProjectHeader({ item }: { item: PortfolioItem }) {
     const tags = [item.category, item.year, ...(item.tech_tags?.slice(0, 1) || [])].filter(Boolean)
@@ -15,7 +17,7 @@ export function ProjectHeader({ item }: { item: PortfolioItem }) {
                     ))}
                 </div>
             )}
-            <h1 className={`text-5xl md:text-7xl tracking-tighter mb-6 text-[#2A1818] font-light`}>
+            <h1 className={`text-5xl md:text-7xl tracking-tighter mb-6 text-[#2A1818] ${playfair.className}`}>
                 {item.title}
             </h1>
             {item.description && (

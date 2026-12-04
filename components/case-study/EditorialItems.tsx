@@ -395,16 +395,12 @@ function TypeScale({ item }: { item: Extract<EditorialItem, { kind: "typescale" 
 }
 
 function Fields({ item }: { item: Extract<EditorialItem, { kind: "fields" }> }) {
-    // A pending row is a placeholder waiting for real data ("[Client name]"): it stays in
-    // the CMS as a reminder but never reaches the public page.
-    const rows = item.rows.filter((r) => !r.pending)
-    if (!rows.length) return null
     return (
         <div
             data-reveal-group
             className="mb-14 md:mb-20 grid grid-cols-2 md:grid-cols-3 gap-y-7 gap-x-8 pt-7 border-t border-[#EAE7E1]"
         >
-            {rows.map((r) => (
+            {item.rows.map((r) => (
                 <div key={r.label} data-reveal-card className={r.value.length > 40 ? "col-span-2 md:col-span-1" : undefined}>
                     <Field row={r} />
                 </div>
@@ -414,16 +410,13 @@ function Fields({ item }: { item: Extract<EditorialItem, { kind: "fields" }> }) 
 }
 
 function Metrics({ item }: { item: Extract<EditorialItem, { kind: "metrics" }> }) {
-    // Same rule as Fields: a figure still marked pending is not shown.
-    const figures = item.items.filter((m) => !m.pending)
-    if (!figures.length) return null
     return (
         <div className="mb-14 md:mb-20" data-reveal-group>
             {item.note && (
                 <p className="text-[14px] text-[#8A8681] mb-5">{item.note}</p>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
-                {figures.map((m, i) => (
+                {item.items.map((m, i) => (
                     <div
                         key={i}
                         data-reveal-card

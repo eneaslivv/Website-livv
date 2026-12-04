@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { inter, mondwest } from "./fonts"
+import { inter, mondwest, playground } from "./fonts"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { AttributionTracker } from "@/components/analytics/AttributionTracker"
@@ -22,12 +22,11 @@ import { DeferredChatWidget } from "@/components/ui/deferred-chat-widget"
 import { buildOrganizationGraph } from "@/lib/seo/structured-data"
 import { GOOGLE_ADS_ID } from "@/lib/google-ads"
 
-// Brand strategy, phase 1: LIVV is the name, "creative engineering studio" the descriptor.
 const SITE_TITLE =
-  "LIVV — Creative engineering studio in Buenos Aires"
+  "LIVV Creative Studio · Custom Software & AI Integration"
 // Kept under ~160 chars so Google renders it whole instead of truncating.
 const SITE_DESCRIPTION =
-  "LIVV designs and builds websites, digital products, prototypes and custom software for companies that make ambitious things. Based in Buenos Aires."
+  "Creative engineering studio in Buenos Aires building custom software, AI integrations, and digital products for founders and agencies worldwide."
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NC96QG65"
 // The one Meta Pixel for the whole site. public/lp/tracking-init.js repeats
@@ -43,6 +42,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     // Brand
+    "LIVV Creative Studio",
     "LIVV",
     "LIVV Creative Studio",
     "Livv",
@@ -73,12 +73,12 @@ export const metadata: Metadata = {
     "desarrollo de software a medida Argentina",
     "integración de AI para negocios",
   ],
-  authors: [{ name: "LIVV", url: "https://livvvv.com" }],
-  creator: "LIVV",
-  publisher: "LIVV",
+  authors: [{ name: "LIVV Creative Studio", url: "https://livvvv.com" }],
+  creator: "LIVV Creative Studio",
+  publisher: "LIVV Creative Studio",
   metadataBase: new URL("https://livvvv.com"),
   category: "Design & Software Development",
-  applicationName: "LIVV",
+  applicationName: "LIVV Creative Studio",
   // NOTE: deliberately no `alternates` here. Next.js inherits metadata down
   // the segment tree, so a canonical declared at the root leaks to every
   // page that does not set its own — those pages then self-canonicalize to
@@ -89,16 +89,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["es_AR", "es_ES", "es_MX"],
     url: "https://livvvv.com",
-    siteName: "LIVV",
+    siteName: "LIVV Creative Studio",
     title: SITE_TITLE,
     description:
-      "We build what we design: websites, digital products, prototypes and custom software for companies that make ambitious things. Creative engineering studio in Buenos Aires.",
+      "Custom software development and AI integration for founders and agencies. Creative engineering studio working in Webflow, Framer, Next.js, React Native, and Anthropic API. Based in Buenos Aires.",
     images: [
       {
         url: "/assets/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LIVV, creative engineering studio in Buenos Aires, Argentina.",
+        alt: "LIVV Creative Studio. Creative engineering studio in Buenos Aires, Argentina.",
       },
     ],
   },
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description:
-      "We build what we design: websites, digital products, prototypes and custom software. Creative engineering studio in Buenos Aires.",
+      "Custom software development and AI integration for founders and agencies. Creative engineering studio based in Buenos Aires.",
     creator: "@livvstudio",
     images: ["/assets/og-image.png"],
   },
@@ -142,7 +142,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${mondwest.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${mondwest.variable} ${playground.variable}`} suppressHydrationWarning>
       <head>
         {/*
           Decides whether this page view gets the brand intro and writes

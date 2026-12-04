@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react"
+import { Playfair_Display } from "next/font/google"
 import { RichText } from "./RichText"
 
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
 
 interface Props {
     label: string
@@ -20,7 +22,7 @@ export function ChallengeSection({ label, heading, paragraphs, tools, kpis }: Pr
             <div className={hasSidebar ? "md:col-span-8" : "md:col-span-12"}>
                 {label && <span className="text-xs font-medium text-[#C4A35A] uppercase tracking-widest mb-4 block">{label}</span>}
                 {heading && (
-                    <h2 className={`text-3xl md:text-4xl text-[#2A1818] tracking-tight mb-8 leading-tight font-light`}>
+                    <h2 className={`text-3xl md:text-4xl text-[#2A1818] tracking-tight mb-8 leading-tight ${playfair.className}`}>
                         {heading}
                     </h2>
                 )}

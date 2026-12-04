@@ -34,8 +34,8 @@ export async function generateMetadata({
 
   if (!intro || !category) {
     return {
-      title: "Category not found | LIVV Journal",
-      description: "The journal category you are looking for does not exist.",
+      title: "Category not found · LIVV Creative Studio Blog",
+      description: "The blog category you are looking for does not exist.",
     }
   }
 
@@ -49,8 +49,8 @@ export async function generateMetadata({
       title: intro.title,
       description: intro.description,
       url: `${SITE_URL}${canonical}`,
-      siteName: "LIVV",
-        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
+      siteName: "LIVV Creative Studio",
+        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
   },
     twitter: {
       card: "summary_large_image",
@@ -87,7 +87,7 @@ export default async function BlogCategoryLayout({
       isPartOf: {
         "@type": "Blog",
         "@id": `${SITE_URL}/blog#blog`,
-        name: "LIVV Journal",
+        name: "LIVV Creative Studio Blog",
         url: `${SITE_URL}/blog`,
       },
       about: category.name,

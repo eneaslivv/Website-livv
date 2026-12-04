@@ -2,11 +2,11 @@
 
 import { useRef, useEffect, useState } from "react"
 import Image from "next/image"
+import { mondwest, playground } from "@/app/fonts"
 import { AnimatedBorders } from "@/components/ui/animated-borders"
 import { RevealText } from "@/components/ui/reveal-text"
 
-/** "How we work": the three principles of the studio's process. Lives on /services. */
-export function WorkModelSection({ id }: { id?: string }) {
+export function WorkModelSection() {
     const sectionRef = useRef<HTMLDivElement>(null)
     const [isVisible, setIsVisible] = useState(false)
 
@@ -28,7 +28,7 @@ export function WorkModelSection({ id }: { id?: string }) {
     }, [])
 
     return (
-        <section id={id} ref={sectionRef} className="relative w-full overflow-hidden scroll-mt-24">
+        <section ref={sectionRef} className="relative w-full overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 py-16 md:py-32">
                 {/* Lateral Borders for this section */}
                 <AnimatedBorders className="hidden md:block" />
@@ -38,12 +38,16 @@ export function WorkModelSection({ id }: { id?: string }) {
                     <div className="relative w-full h-[1px]">
                         <AnimatedBorders showLeft={false} showRight={false} showTop={true} fullWidth={true} />
                     </div>
+                    <div className="pt-6 flex justify-between items-center text-[10px] uppercase tracking-widest text-[#5A3E3E]/60 px-6 md:px-12">
+                        <span>© Work Model ワークモデル</span>
+                        <span>(WDX® — 02)</span>
+                    </div>
                 </div>
 
                 {/* Content Header */}
                 <div className={`flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 px-6 md:px-12 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
                     <h2 className="section-heading mb-8 md:mb-0">
-                        <RevealText text="How we work" className="text-gradient-gold" isVisible={isVisible} />
+                        <RevealText text="Work Model" className="text-gradient-gold" isVisible={isVisible} />
                     </h2>
                     <p className="max-w-md text-[#5A3E3E]/80 leading-relaxed text-sm md:text-sm md:text-right font-medium">
                         Our approach is designed for maximum efficiency without sacrificing quality. We adapt to your needs while maintaining our core principles.

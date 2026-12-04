@@ -20,60 +20,60 @@ const productMeta: Record<
   payper: {
     name: "Payper",
     title:
-      "Payper — Orders, Payments and Access for Venues | LIVV",
+      "Payper — Orders, Payments and Access for Venues | LIVV Creative Studio",
     description:
-      "Payper runs bars, restaurants and events: QR ordering and payment, cashless top-ups, ticketing and access, stock and the owner's dashboard in one system. No fixed fee to start. Built by LIVV in Buenos Aires, Argentina.",
+      "Payper runs bars, restaurants and events: QR ordering and payment, cashless top-ups, ticketing and access, stock and the owner's dashboard in one system. No fixed fee to start. Built by LIVV Creative Studio in Buenos Aires, Argentina.",
     shortDescription:
-      "Operating system for bars, restaurants and events — QR ordering, cashless, ticketing and stock. Built by LIVV.",
+      "Operating system for bars, restaurants and events — QR ordering, cashless, ticketing and stock. Built by LIVV Creative Studio.",
     category: "Hospitality SaaS",
   },
   prtool: {
     name: "PRTool",
     title:
-      "PRTool — The Platform for Creator Partnerships | LIVV",
+      "PRTool — The Platform for Creator Partnerships | LIVV Creative Studio",
     description:
-      "Manage creator campaigns from briefing to payment in one branded platform. Built for PR agencies and talent managers by LIVV (Argentina).",
+      "Manage creator campaigns from briefing to payment in one branded platform. Built for PR agencies and talent managers by LIVV Creative Studio (Argentina).",
     shortDescription:
-      "Creator partnerships platform — briefings, campaigns, payments. White-label SaaS by LIVV.",
+      "Creator partnerships platform — briefings, campaigns, payments. White-label SaaS by LIVV Creative Studio.",
     category: "Creator Economy SaaS",
     priceFromUSD: 29,
   },
   legalflow: {
     name: "LegalFlow",
-    title: "LegalFlow — Contracts, Clients and Deadlines for Law Firms | LIVV",
+    title: "LegalFlow — Contracts, Clients and Deadlines for Law Firms | LIVV Creative Studio",
     description:
-      "LegalFlow is practice management software for law firms: contract drafting with an AI assistant, documents, clients, tasks and calendar in one workspace. Built by LIVV (Buenos Aires, Argentina).",
+      "LegalFlow is practice management software for law firms: contract drafting with an AI assistant, documents, clients, tasks and calendar in one workspace. Built by LIVV Creative Studio (Buenos Aires, Argentina).",
     shortDescription:
-      "Practice management for law firms — AI-assisted contract drafting, clients, tasks and calendar. White-label SaaS by LIVV.",
+      "Practice management for law firms — AI-assisted contract drafting, clients, tasks and calendar. White-label SaaS by LIVV Creative Studio.",
     category: "Legal Tech SaaS",
     priceFromUSD: 59,
   },
   "cms-livv": {
     name: "CMS LIVV",
-    title: "CMS LIVV — A Headless CMS Your Team Can Edit | LIVV",
+    title: "CMS LIVV — A Headless CMS Your Team Can Edit | LIVV Creative Studio",
     description:
-      "CMS LIVV is a headless CMS: the studio builds the site and your team edits pages, collections and images from a dashboard, with drafts, publishing and roles. Built by LIVV (Buenos Aires, Argentina).",
+      "CMS LIVV is a headless CMS: the studio builds the site and your team edits pages, collections and images from a dashboard, with drafts, publishing and roles. Built by LIVV Creative Studio (Buenos Aires, Argentina).",
     shortDescription:
-      "Headless CMS with a block-based page editor, collections, media and a read API. Built by LIVV.",
+      "Headless CMS with a block-based page editor, collections, media and a read API. Built by LIVV Creative Studio.",
     category: "Content Management",
   },
   registrar: {
     name: "Registrar",
-    title: "Registrar — Voice-First Income & Expense Tracking | LIVV",
+    title: "Registrar — Voice-First Income & Expense Tracking | LIVV Creative Studio",
     description:
-      "Log income and expenses by speaking. Registrar transcribes, categorises and files every movement automatically. White-label finance app in Spanish and English, built by LIVV (Buenos Aires, Argentina).",
+      "Log income and expenses by speaking. Registrar transcribes, categorises and files every movement automatically. White-label finance app in Spanish and English, built by LIVV Creative Studio (Buenos Aires, Argentina).",
     shortDescription:
-      "Voice-first income and expense tracking that categorises movements automatically. White-label SaaS by LIVV.",
+      "Voice-first income and expense tracking that categorises movements automatically. White-label SaaS by LIVV Creative Studio.",
     category: "Finance SaaS",
     priceFromUSD: 39,
   },
   "pm-agent": {
     name: "PM Agent",
-    title: "PM Agent — The AI Project Manager | LIVV",
+    title: "PM Agent — The AI Project Manager | LIVV Creative Studio",
     description:
-      "An AI agent that turns a goal into tasks, assigns owners, sets deadlines and follows up automatically. White-label AI project management built by LIVV (Buenos Aires, Argentina).",
+      "An AI agent that turns a goal into tasks, assigns owners, sets deadlines and follows up automatically. White-label AI project management built by LIVV Creative Studio (Buenos Aires, Argentina).",
     shortDescription:
-      "AI project management agent that plans, assigns and follows up on work automatically. White-label SaaS by LIVV.",
+      "AI project management agent that plans, assigns and follows up on work automatically. White-label SaaS by LIVV Creative Studio.",
     category: "AI Project Management",
     priceFromUSD: 19,
   },
@@ -89,9 +89,9 @@ export async function generateMetadata({
 
   if (!meta) {
     return {
-      title: "Software | LIVV",
+      title: "Product | LIVV Creative Studio",
       description:
-        "Scalable, white-label digital products built by LIVV.",
+        "Scalable, white-label digital products built by LIVV Creative Studio.",
     }
   }
 
@@ -112,7 +112,7 @@ export async function generateMetadata({
       url: `https://livvvv.com/products/${slug}`,
       locale: "en_US",
       alternateLocale: ["es_AR"],
-        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
+        images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
   },
   }
 }
@@ -141,7 +141,7 @@ export default async function ProductLayout({
       }),
       buildBreadcrumbsJsonLd([
         { name: "Home", url: "https://livvvv.com" },
-        { name: "Software", url: "https://livvvv.com/products" },
+        { name: "Products", url: "https://livvvv.com/products" },
         { name: meta.name, url: `https://livvvv.com/products/${slug}` },
       ]),
     )

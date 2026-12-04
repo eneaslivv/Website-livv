@@ -4,21 +4,23 @@ import { useState } from "react"
 import Image from "next/image"
 import { ArrowUpRight, ChevronLeft, X } from "lucide-react"
 import { trackChatOpen } from "@/lib/analytics"
-import { FOUNDER_WHATSAPP_URL } from "@/lib/founder-contact"
 
+// Existing public LIVV contact number, in WhatsApp international format.
+const WHATSAPP_NUMBER = "5491137991815"
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Eneas! I'd like to talk about a project with LIVV.")}`
 
 /** Direct contact: no simulated conversation, form steps or scroll locking. */
 export function ChatWidget() {
     const [compact, setCompact] = useState(false)
 
     return (
-        <aside className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-[max(16px,env(safe-area-inset-right))] z-[997] max-w-[calc(100vw-40px)] transition-opacity duration-300 md:bottom-[max(20px,env(safe-area-inset-bottom))] md:right-[max(20px,env(safe-area-inset-right))] [html[data-menu-open]_&]:pointer-events-none [html[data-menu-open]_&]:invisible [html[data-menu-open]_&]:opacity-0 [html[data-intro=run]_&]:opacity-0 [html[data-intro=run]_&]:pointer-events-none [html[data-intro=leaving]_&]:opacity-0 [html[data-intro=leaving]_&]:pointer-events-none" aria-label="Talk to the founder" data-compact={compact}>
+        <aside className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-[max(16px,env(safe-area-inset-right))] z-[997] max-w-[calc(100vw-40px)] transition-opacity duration-300 md:bottom-[max(20px,env(safe-area-inset-bottom))] md:right-[max(20px,env(safe-area-inset-right))] [html[data-menu-open]_&]:pointer-events-none [html[data-menu-open]_&]:invisible [html[data-menu-open]_&]:opacity-0 [html[data-intro=run]_&]:opacity-0 [html[data-intro=run]_&]:pointer-events-none [html[data-intro=leaving]_&]:opacity-0 [html[data-intro=leaving]_&]:pointer-events-none" aria-label="Contact Eneas" data-compact={compact}>
             <a
                 className={`group flex min-h-16 max-md:min-h-0 items-center gap-3 rounded-full border border-[#333] bg-[#0a0a0a] p-2 text-[#f7f4ee] shadow-[0_6px_26px_rgb(0_0_0/12%)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#1b1916] hover:shadow-[0_10px_30px_rgb(0_0_0/16%)] focus-visible:outline-2 focus-visible:outline-[#b38b4b] focus-visible:outline-offset-4 motion-reduce:transform-none motion-reduce:transition-none ${compact ? "" : "md:pr-[18px]"}`}
-                href={FOUNDER_WHATSAPP_URL}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Talk to the founder on WhatsApp (opens in a new tab)"
+                aria-label="Chat with Eneas on WhatsApp (opens in a new tab)"
                 onClick={() => trackChatOpen("whatsapp", { widget_location: window.location.pathname })}
             >
                 <span
@@ -37,7 +39,7 @@ export function ChatWidget() {
                 </span>
                 {!compact && <>
                     <span className="flex flex-col gap-[3px] max-md:hidden">
-                        <span className="text-[13px] font-medium leading-[18px]">Talk to the founder</span>
+                        <span className="text-[13px] font-medium leading-[18px]">Chat with Eneas</span>
                         <span className="text-[10px] leading-[14px] text-[#aaa39a]">LIVV · WhatsApp</span>
                     </span>
                     <ArrowUpRight className="ml-[3px] max-md:hidden transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" size={17} aria-hidden="true" />
