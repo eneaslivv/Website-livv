@@ -220,3 +220,11 @@ Distribution caught up at 2026-11-25
 - Newly fixed: none
 - Notes: Audit skipped — livvvv.com returns 403 via proxy egress (twenty-seventh consecutive week); playwright npm package installed this run; no blog/services/work/about files touched this week; IndexNow ping skipped (no qualifying URLs + api.indexnow.org blocked by egress policy, twenty-sixth consecutive week); latest Vercel deploy #8064129994 state: success
 Distribution caught up at 2026-12-02
+
+## 2026-12-04
+- OK: N/A
+- THIN: N/A
+- BROKEN: N/A
+- Newly broken: none
+- Newly fixed: none
+- Notes: Audit skipped — livvvv.com returns 403 via proxy egress (twenty-eighth consecutive week); playwright npm package installed this run; new ES landing page shipped (chatgpt-vs-agente-de-ia-a-medida); Boom Supersonic + Atomic Machines case study images added; brand redesign phase 0–1 committed (unreleased); IndexNow ping fetch failed (api.indexnow.org blocked by egress policy, twenty-seventh consecutive week); latest Vercel deploy #8295781339 state: success
