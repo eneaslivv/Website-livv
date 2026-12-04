@@ -118,9 +118,12 @@ export function HeroSection() {
       <Navbar isLoaded={textIn} />
 
       <section id="home" className="h-auto w-full p-4 sm:p-6 pt-2 pb-4 md:pb-8 flex items-start justify-center">
+        {/* At least 80vh, and taller when the content needs it. A fixed 80vh clipped the buttons in
+            short windows: a 1920×1080 laptop at 150% leaves the page about 530px, and the buttons
+            needed 650px. The top padding below shrinks with the window height for the same reason. */}
         <div
           ref={frameRef}
-          className="relative w-full h-[80vh] max-w-[1800px] rounded-[2.5rem] overflow-hidden bg-white shadow-sm isolate transform-gpu"
+          className="relative w-full min-h-[80vh] max-w-[1800px] rounded-[2.5rem] overflow-hidden bg-white shadow-sm isolate transform-gpu"
           style={frameVars}
         >
           <div className="absolute inset-x-0 top-0 h-24 pointer-events-none">
@@ -205,7 +208,7 @@ export function HeroSection() {
             </div>
           )}
 
-          <div className="relative z-10 flex flex-col items-center justify-start h-full text-center px-4 pt-32 md:pt-40">
+          <div className="relative z-10 flex flex-col items-center justify-start text-center px-4 pt-32 pb-12 md:pt-[clamp(6rem,22vh,10rem)] md:pb-16">
             <p
               className={`mb-6 text-[11px] md:text-xs uppercase tracking-[0.25em] text-white/85 font-medium transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
               style={{ transitionDelay: "100ms" }}
