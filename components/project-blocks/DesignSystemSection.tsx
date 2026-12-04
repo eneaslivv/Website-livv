@@ -1,7 +1,5 @@
 import { Download, Type, Palette, Ruler, Layers } from "lucide-react"
-import { Playfair_Display } from "next/font/google"
 
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
 
 type ColorInput = { name: string; hex: string } | string
 
@@ -85,7 +83,7 @@ export function DesignSystemSection({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <div className="max-w-xl">
                     <span className="text-xs font-semibold text-[#C4A35A] uppercase tracking-widest mb-3 block">{label}</span>
-                    <h2 className={`text-3xl md:text-4xl text-[#2A1818] mb-4 ${playfair.className}`}>{heading}</h2>
+                    <h2 className={`text-3xl md:text-4xl text-[#2A1818] mb-4 font-light`}>{heading}</h2>
                     {description && (
                         <p className="text-sm md:text-base text-[#5A3E3E]/70 leading-relaxed">{description}</p>
                     )}

@@ -47,7 +47,7 @@ export default async function BlogCategoryPage({
           <nav className="flex items-center gap-2 text-sm text-[#5A3E3E]/40 mb-8">
             <Link href="/" className="hover:text-[#2A1818] transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-[#2A1818] transition-colors">Blog</Link>
+            <Link href="/blog" className="hover:text-[#2A1818] transition-colors">Journal</Link>
             <span>/</span>
             <span className="text-[#2A1818]">{category.name}</span>
           </nav>

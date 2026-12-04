@@ -178,7 +178,7 @@ export default function CategoryPage() {
                 {products.length > 0 && (
                     <section className="py-16 px-6">
                         <div className="max-w-5xl mx-auto">
-                            <h2 className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-bold mb-10">Products</h2>
+                            <h2 className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-bold mb-10">Software</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 {products.map((product) => (
                                     <Link key={product.id} href={`/products/${product.slug}`}>

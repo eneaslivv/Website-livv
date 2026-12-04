@@ -62,21 +62,23 @@ export function Navbar({ isLoaded = true }: NavbarProps) {
 
     const isLightPage = false // Always dark navbar for brand consistency
 
+    // Five entries, the commercial ones first. The logo leads home, so "Home" is not one of
+    // them; Labs and Objects join when they meet their threshold. The URLs don't change:
+    // Software is /products and Journal is /blog.
     const navItems = [
-        { id: "home", label: "Home", num: "01", link: "/" },
-        { id: "about", label: "About", num: "02", isPage: true },
-        { id: "work", label: "Work", num: "03", link: "/work" },
-        { id: "services", label: "Services", num: "04", hasDropdown: true },
-        { id: "products", label: "Products", num: "05", link: "/products" },
-        { id: "blog", label: "Blog", num: "06", link: "/blog" },
+        { id: "work", label: "Work", num: "01", link: "/work" },
+        { id: "services", label: "Services", num: "02", link: "/services", hasDropdown: true },
+        { id: "software", label: "Software", num: "03", link: "/products" },
+        { id: "journal", label: "Journal", num: "04", link: "/blog" },
+        { id: "about", label: "About", num: "05", isPage: true },
     ]
 
     const serviceItems = [
-        { label: "Custom Software Development", desc: "MVPs / SaaS / Internal tools", slug: "custom-software-development" },
-        { label: "AI Integration", desc: "AI agents / RAG / Claude + OpenAI", slug: "ai-integration" },
-        { label: "Creative Engineering", desc: "Webflow / Framer / Next.js", slug: "creative-engineering" },
-        { label: "Product Strategy & UI", desc: "Discovery / UX / Design systems", slug: "product-strategy-ui" },
-        { label: "Motion & Narrative", desc: "WebGL / 3D / Brand", slug: "motion-narrative" },
+        { label: "Digital products", desc: "Platforms / Apps / Prototypes", slug: "product-strategy-ui" },
+        { label: "Websites", desc: "Next.js / Framer / Webflow", slug: "creative-engineering" },
+        { label: "Custom software", desc: "MVPs / SaaS / Internal tools", slug: "custom-software-development" },
+        { label: "AI integration", desc: "AI agents / RAG / Claude + OpenAI", slug: "ai-integration" },
+        { label: "Motion & brand", desc: "Product films / 3D / Brand", slug: "motion-narrative" },
     ]
 
     return (
@@ -85,7 +87,10 @@ export function Navbar({ isLoaded = true }: NavbarProps) {
                 <div className={`backdrop-blur-3xl border rounded-full px-3 py-1.5 pl-4 flex items-center justify-between gap-4 md:gap-10 shadow-2xl transition-all duration-500 ${isScrolled
                     ? isLightPage ? "bg-white/80 border-black/10 shadow-black/5" : "bg-black/40 border-white/10 shadow-black/20"
                     : isLightPage ? "bg-white/40 border-black/10 shadow-black/5" : "bg-black/15 border-white/20 shadow-black/10"
-                    } ${!isLightPage && (isScrolled || pathname !== "/") ? "max-md:bg-[#1a1a1a]/80 max-md:border-white/10" : ""}`}>
+                    } ${!isLightPage && (isScrolled || pathname !== "/") ? "max-md:bg-[#1a1a1a]/80 max-md:border-white/10" : ""} ${
+                    // Off the home the pill sits on cream: white text on a 15% black wash read at about
+                    // 1.5:1, so the other pages get the solid pill on every width.
+                    !isLightPage && pathname !== "/" ? "md:bg-[#1a1a1a]/80 md:border-white/10" : ""}`}>
                     {/* Logo Area */}
                     <div className={`transition-all duration-800 ${isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}>
                         <Link href="/" className="flex items-center">

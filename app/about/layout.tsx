@@ -4,20 +4,20 @@ import { SITE_URL, STUDIO } from "@/lib/seo/structured-data"
 import { ABOUT_FAQS } from "./content"
 
 export const metadata: Metadata = {
-  title: "About · LIVV Creative Studio",
+  title: "About | LIVV",
   description:
-    "LIVV Creative Studio. A creative engineering studio in Buenos Aires building digital products for founders and agencies, directly and as an invisible white-label partner.",
+    "LIVV is a creative engineering studio in Buenos Aires building digital products for founders and agencies, directly and as an invisible white-label partner.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     type: "website",
-    title: "About · LIVV Creative Studio",
+    title: "About | LIVV",
     description:
       "Creative engineering studio in Buenos Aires. Direct work and white-label partnerships for founders and agencies. Senior team only.",
     url: `${SITE_URL}/about`,
-    siteName: "LIVV Creative Studio",
-    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV Creative Studio" }],
+    siteName: "LIVV",
+    images: [{ url: "/assets/og-image.png", width: 1200, height: 630, alt: "LIVV" }],
   },
 }
 

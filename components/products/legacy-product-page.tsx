@@ -28,11 +28,8 @@ const fallbackProductData: Record<string, any> = {
         target: "Restaurant Chains & Hotels",
         headline: "The Operating System for Modern Hospitality",
         subheadline: "A unified platform for restaurants and hotels — from QR ordering to kitchen management and payments. Ready to launch under your brand.",
-        stats: [
-            { label: "Faster Table Turns", value: "30%" },
-            { label: "Increase in Tip Size", value: "22%" },
-            { label: "Labor Cost Reduction", value: "15%" },
-        ],
+        // No unsourced figures: these products have their own landing; this is the fallback.
+        stats: [],
         problem: [
             { title: "Too Many Tools", desc: "Your team juggles 10+ apps that don't talk to each other." },
             { title: "No Real-Time Data", desc: "Blind spots across kitchen, inventory, and service." },
@@ -68,11 +65,8 @@ const fallbackProductData: Record<string, any> = {
         target: "PR agencies & talent managers",
         headline: "The Platform for Creator Partnerships",
         subheadline: "Manage creator campaigns from briefing to payment — all in one branded platform built for agencies and talent managers.",
-        stats: [
-            { label: "Campaign ROI", value: "3x" },
-            { label: "Hours Saved/Wk", value: "18h" },
-            { label: "Creator Retention", value: "45%" },
-        ],
+        // No unsourced figures: these products have their own landing; this is the fallback.
+        stats: [],
         problem: [
             { title: "Spreadsheet Chaos", desc: "Campaign management in spreadsheets doesn't scale." },
             { title: "Payment Headaches", desc: "Tracking invoices and payouts across hundreds of creators." },
@@ -108,11 +102,8 @@ const fallbackProductData: Record<string, any> = {
         target: "Law firms & legal consultants",
         headline: "Case Management, Automated",
         subheadline: "Secure case management, document automation, and client collaboration — built for law firms that want to move faster.",
-        stats: [
-            { label: "Admin Time Saved", value: "40%" },
-            { label: "Client Satisfaction", value: "98%" },
-            { label: "Missed Deadlines", value: "0%" },
-        ],
+        // No unsourced figures: these products have their own landing; this is the fallback.
+        stats: [],
         problem: [
             { title: "Manual Paperwork", desc: "Hours lost preparing documents that could be automated." },
             { title: "Missed Deadlines", desc: "Poor case tracking puts your practice at risk." },

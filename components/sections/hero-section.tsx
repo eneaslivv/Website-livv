@@ -3,9 +3,11 @@
 import dynamic from "next/dynamic"
 import { CSSProperties, useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Navbar } from "@/components/layout/navbar"
 import { TrustBadges } from "@/components/ui/trust-badges"
 import { trackCTAClick } from "@/lib/analytics"
+import { HOME_HERO } from "@/lib/home-content"
 import { REVEAL_EVENT, coverIsUp } from "@/lib/page-cover"
 import { useIsMobile } from "@/hooks/use-mobile"
 
@@ -121,15 +123,6 @@ export function HeroSection() {
           className="relative w-full h-[80vh] max-w-[1800px] rounded-[2.5rem] overflow-hidden bg-white shadow-sm isolate transform-gpu"
           style={frameVars}
         >
-          <div
-            className={`absolute top-6 right-6 z-[90] hidden md:flex items-center pointer-events-none transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-            style={{ transitionDelay: "500ms" }}
-          >
-            <div className="group relative bg-white/80 backdrop-blur-md rounded-full px-1 py-1 pr-4 flex items-center gap-3 border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 pointer-events-auto cursor-default">
-              <span className="bg-[#E8BC59] text-[#1a1a1a] text-[9px] font-bold px-2.5 py-1 rounded-full tracking-wider uppercase shadow-sm">New</span>
-              <span className="text-[11px] font-medium tracking-wide text-zinc-600 group-hover:text-zinc-900 transition-colors">Livv client management app</span>
-            </div>
-          </div>
           <div className="absolute inset-x-0 top-0 h-24 pointer-events-none">
             <div className="absolute inset-0 bg-gradient-to-b from-white/90 to-transparent" />
           </div>
@@ -213,61 +206,55 @@ export function HeroSection() {
           )}
 
           <div className="relative z-10 flex flex-col items-center justify-start h-full text-center px-4 pt-32 md:pt-40">
-            <h1 data-own-reveal className="text-2xl md:text-4xl lg:text-5xl leading-tight md:leading-none font-light tracking-[-0.08em] max-w-4xl mx-auto text-gray-100 flex flex-col items-center">
-              <span className="block overflow-hidden pb-1">
-                <span
-                  className={`block text-white transition-all duration-1000 ease-[cubic-bezier(0.2,0.65,0.3,0.9)] ${textIn ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-full blur-lg"}`}
-                  style={{ transitionDelay: "200ms" }}
-                >
-                  We Build Digital Products
+            <p
+              className={`mb-6 text-[11px] md:text-xs uppercase tracking-[0.25em] text-white/85 font-medium transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
+              style={{ transitionDelay: "100ms" }}
+            >
+              {HOME_HERO.eyebrow}
+            </p>
+
+            <h1 data-own-reveal className="text-4xl md:text-6xl lg:text-7xl leading-[1.05] md:leading-none font-light tracking-[-0.06em] max-w-4xl mx-auto text-gray-100 flex flex-col items-center">
+              {HOME_HERO.titleLines.map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-1">
+                  <span
+                    className={`block text-white transition-all duration-1000 ease-[cubic-bezier(0.2,0.65,0.3,0.9)] ${textIn ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-full blur-lg"}`}
+                    style={{ transitionDelay: `${200 + i * 150}ms` }}
+                  >
+                    {/* The trailing space keeps the lines apart when the heading is read as one string. */}
+                    {i < HOME_HERO.titleLines.length - 1 ? `${line} ` : line}
+                  </span>
                 </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span
-                  className={`block text-white transition-all duration-1000 ease-[cubic-bezier(0.2,0.65,0.3,0.9)] ${textIn ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-full blur-lg"}`}
-                  style={{ transitionDelay: "350ms" }}
-                >
-                  that Feel Like Art
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span
-                  className={`block text-white transition-all duration-1000 ease-[cubic-bezier(0.2,0.65,0.3,0.9)] ${textIn ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-full blur-lg"}`}
-                  style={{ transitionDelay: "500ms" }}
-                >
-                  and Perform Like Engines.
-                </span>
-              </span>
+              ))}
             </h1>
 
             <p
-              className={`mt-8 text-sm md:text-base text-white max-w-2xl mx-auto font-light leading-relaxed transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
+              className={`mt-8 text-sm md:text-base text-white max-w-xl mx-auto font-light leading-relaxed transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
               style={{ transitionDelay: "500ms" }}
             >
-              The white-label creative partner for agencies, startups and ecommerce sites. We merge aesthetic design, motion storytelling, and state of the art development strategies to turn your ideas into scalable businesses.
+              {HOME_HERO.subtitle}
             </p>
 
             <div
               className={`mt-10 flex flex-wrap justify-center gap-3 transition-all duration-800 ${textIn ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
               style={{ transitionDelay: "500ms" }}
             >
-              <a
-                href="#work"
-                onClick={() => trackCTAClick("see_the_work", "hero")}
+              <Link
+                href={HOME_HERO.primary.href}
+                onClick={() => trackCTAClick("work_with_us", "hero")}
                 className="group px-6 py-2.5 rounded-full bg-white text-[#1a1a1a] text-sm font-medium tracking-wide hover:bg-white/90 transition-all duration-300 flex items-center gap-2"
               >
-                See the Work
-                <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {HOME_HERO.primary.label}
+                <svg className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
-              </a>
-              <a
-                href="/contact"
-                onClick={() => trackCTAClick("get_in_touch", "hero")}
+              </Link>
+              <Link
+                href={HOME_HERO.secondary.href}
+                onClick={() => trackCTAClick("explore_our_work", "hero")}
                 className="px-6 py-2.5 rounded-full bg-transparent text-white text-sm font-medium tracking-wide border border-white/30 hover:bg-white/10 hover:border-white/50 transition-all duration-300"
               >
-                Get in Touch
-              </a>
+                {HOME_HERO.secondary.label}
+              </Link>
             </div>
 
             {/* GoodFirms and DesignRush */}

@@ -209,7 +209,7 @@ export default function StudioPage() {
             </ul>
           </Section>
 
-          <Section title="Products">
+          <Section title="Software">
             <ul className="space-y-3">
               <ProductItem
                 href="/products/payper"

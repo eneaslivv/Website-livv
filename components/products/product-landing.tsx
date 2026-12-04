@@ -137,7 +137,7 @@ function Hero({ content }: { content: Content }) {
                     <span aria-hidden className="transition-transform duration-200 group-hover:-translate-x-0.5">
                         ←
                     </span>
-                    All products
+                    All software
                 </Link>
 
                 <div className="mt-6 grid gap-10 md:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14">

@@ -1,11 +1,6 @@
 import Link from "next/link"
-import { Playfair_Display } from "next/font/google"
 import { getAllPosts } from "@/lib/blog/utils"
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-})
 
 /**
  * Editorial Picks — surfaces cluster H flagship pieces from every
@@ -62,7 +57,7 @@ export function EditorialPicks({ currentSlug }: { currentSlug?: string }) {
             </span>
             <h2
               id="editorial-picks-heading"
-              className={`${playfair.className} text-2xl md:text-3xl text-[#1a1a1a] font-medium tracking-[-0.02em] leading-tight`}
+              className={`text-2xl md:text-3xl text-[#1a1a1a] font-medium tracking-[-0.02em] leading-tight`}
             >
               Editorial pieces on craft and the studio model.
             </h2>
@@ -94,7 +89,7 @@ export function EditorialPicks({ currentSlug }: { currentSlug?: string }) {
                 {piece.category.name}
               </span>
               <h3
-                className={`${playfair.className} text-lg md:text-xl text-[#1a1a1a] font-medium leading-snug tracking-[-0.01em] mb-3 group-hover:text-[#1a1a1a]/80 transition-colors`}
+                className={`text-lg md:text-xl text-[#1a1a1a] font-medium leading-snug tracking-[-0.01em] mb-3 group-hover:text-[#1a1a1a]/80 transition-colors`}
               >
                 {piece.title}
               </h3>

@@ -88,9 +88,10 @@ export function EditorialHero({
                     </p>
                 )}
 
-                {!!doc.meta?.length && (
+                {!!doc.meta?.some((field) => !field.pending) && (
                     <dl className={styles.metadata}>
-                        {doc.meta.map((field) => (
+                        {/* Pending fields are placeholders ("[Client name]"): never public. */}
+                        {doc.meta.filter((field) => !field.pending).map((field) => (
                             <div key={field.label}>
                                 <dt>{field.label}</dt>
                                 <dd title={field.pending ? "Pendiente en el Figma" : undefined}>

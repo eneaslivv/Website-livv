@@ -4,10 +4,6 @@ import { useRef, useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { AnimatedBorders } from "@/components/ui/animated-borders"
 import { RevealText } from "@/components/ui/reveal-text"
-import { Playfair_Display } from "next/font/google"
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"] })
-
 import { ScopeCard } from "@/components/button-styling/scope-card"
 import { TickerBar } from "@/components/button-styling/ticker-bar"
 
@@ -66,10 +62,6 @@ export function PricingSection({ id }: { id?: string }) {
                         <div className="relative w-full h-[1px]">
                             <AnimatedBorders showLeft={false} showRight={false} showTop={true} fullWidth={true} />
                         </div>
-                        <div className="pt-6 flex justify-between items-center text-[10px] uppercase tracking-widest text-[#5A3E3E]/60 px-6 md:px-12">
-                            <span>© Pricing プライシング</span>
-                            <span>(WDX® — 05)</span>
-                        </div>
                     </div>
 
                     {/* Original Animated Header */}
@@ -106,7 +98,8 @@ export function PricingSection({ id }: { id?: string }) {
                             </span>
                         </div>
 
-                        <h1
+                        {/* An h2: the page that hosts the quoter (/services) has its own h1. */}
+                        <h2
                             className="text-balance font-sans"
                             style={{
                                 fontSize: "clamp(54px, 12vw, 120px)",
@@ -120,7 +113,7 @@ export function PricingSection({ id }: { id?: string }) {
                             <span className="text-gradient-gold animate-blur-in inline-flex items-center gap-4">
                                 Pricing <span className="text-[#2C0405] text-[0.8em] font-normal" style={{ WebkitTextFillColor: "initial", WebkitBackgroundClip: "initial" }}>★</span>
                             </span>
-                        </h1>
+                        </h2>
                         <p
                             className="text-pretty"
                             style={{
@@ -255,10 +248,6 @@ export function PricingSection({ id }: { id?: string }) {
                     <div className="w-full relative z-10 mt-24">
                         <div className="relative w-full h-[1px]">
                             <AnimatedBorders showLeft={false} showRight={false} showTop={true} fullWidth={true} />
-                        </div>
-                        <div className="py-6 px-6 md:px-12 flex justify-between items-center text-[10px] uppercase tracking-widest text-[#5A3E3E]/60">
-                            <span>© End of Section エンド</span>
-                            <span>(WDX® — 06)</span>
                         </div>
                     </div>
                 </div >

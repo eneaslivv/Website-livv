@@ -87,10 +87,10 @@ export async function generateMetadata({
         cat.type === "service"
             ? "Services"
             : cat.type === "product"
-                ? "Products"
-                : "Products & Services"
+                ? "Software"
+                : "Software & Services"
 
-    const title = `${cat.name} ${kindLabel} | LIVV Creative Studio`
+    const title = `${cat.name} ${kindLabel} | LIVV`
     const description = truncate(
         cat.description ||
             `Explore ${cat.name.toLowerCase()} ${kindLabel.toLowerCase()} crafted by LIVV Creative Studio — boutique design and engineering for ambitious teams.`,
